@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ОКО 3.11 | Переезд</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow: hidden;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+<script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2",
+    "vite": "https://esm.sh/vite@^7.3.1",
+    "vite-plugin-singlefile": "https://esm.sh/vite-plugin-singlefile@^2.3.0",
+    "d3": "https://esm.sh/d3@^7.9.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+  <div id="root"></div>
+  
+  <!-- Error message for file:// protocol usage -->
+  <script>
+    if (window.location.protocol === 'file:') {
+      const root = document.getElementById('root');
+      root.innerHTML = `
+        <div style="height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-family: sans-serif; color: #333; padding: 20px;">
+          <h1 style="font-size: 2rem; margin-bottom: 1rem;">⚠️ Запуск невозможен</h1>
+          <p style="max-width: 500px; line-height: 1.5; color: #666;">
+            Браузеры не могут запускать React/TypeScript файлы напрямую с диска из-за ограничений безопасности.
+          </p>
+          <div style="background: #f1f5f9; padding: 20px; border-radius: 12px; margin-top: 20px; text-align: left;">
+            <p style="font-weight: bold; margin-bottom: 10px;">Как запустить:</p>
+            <ol style="margin-left: 20px; color: #475569;">
+              <li>Установите Node.js</li>
+              <li>Откройте терминал в папке с проектом</li>
+              <li>Выполните команду: <code>npm install</code></li>
+              <li>Выполните команду: <code>npm run dev</code></li>
+              <li>Перейдите по ссылке (обычно http://localhost:5173)</li>
+            </ol>
+          </div>
+        </div>
+      `;
+    }
+  </script>
+
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
